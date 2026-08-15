@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sori
 
-## Getting Started
+Improved remake of the public [soridata.com](https://soridata.com/) surface: Circle Digital, Melon, Billboard, music-show awards, physical sales, artist/MV pages, trending, and a documented score library.
 
-First, run the development server:
+**Not affiliated** with soridata, Circle, Melon, Billboard, or YouTube. Seed data is representative, not a scrape of their database. Non-organic view estimates are **not** remade.
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+pnpm test
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What’s better than the original
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- One implementation of every score (`src/lib/scoring.ts`) — Circle 3rd is **97**, Billboard 3rd is **197**
+- Shareable `/mvs/[id]` URLs instead of `javascript:vpd(...)`
+- Star / mainstream / trending breakdowns on the page
+- Server-rendered, paginated lists
+- Working `/news` (original 404’d)
+- Locales `/en` `/pt` `/ko` `/jp` with `hreflang` including Japanese
+- Server **scrypt** passwords, not client MD5
+- No IP-ban-on-404
 
-## Learn More
+See [PLAN.md](./PLAN.md) for the full parity map.
 
-To learn more about Next.js, take a look at the following resources:
+## Tests
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`pnpm test` drives the **shipped** scoring and store — the same functions the pages import — and checks every catalog route has a `page.tsx`.
